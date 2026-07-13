@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Party For Idoa</title>
+<style>
+:root{
+  --bg:#111318;
+  --panel:#ffffff;
+  --panel-soft:#f4f7fb;
+  --ink:#161922;
+  --muted:#667085;
+  --line:rgba(17,19,24,.12);
+  --accent:#ffb703;
+  --accent-2:#2ec4b6;
+  --danger:#ef476f;
+  --good:#06d6a0;
+  --shadow:0 18px 50px rgba(14,21,32,.18);
+  --radius:8px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    linear-gradient(135deg,rgba(255,183,3,.18),transparent 35%),
+    linear-gradient(315deg,rgba(46,196,182,.20),transparent 38%),
+    #eef2f6;
+}
+button,select,input{font:inherit}
+button{border:0;cursor:pointer}
+.app{
+  width:min(1180px,calc(100% - 28px));
+  margin:0 auto;
+  padding:18px 0 28px;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:56px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  letter-spacing:0;
+  font-size:24px;
+}
+.brand-mark{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:#111318;
+  color:#fff;
+  box-shadow:var(--shadow);
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:34px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.76);
+  border:1px solid rgba(255,255,255,.72);
+  color:#343844;
+  font-size:14px;
+  font-weight:750;
+}
+.screen{animation:rise .28s ease both}
+.hidden{display:none!important}
+.setup-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);
+  gap:18px;
+  align-items:start;
+}
+.intro{
+  min-height:170px;
+  padding:24px;
+  border-radius:var(--radius);
+  color:#fff;
+  background:
+    linear-gradient(135deg,rgba(17,19,24,.94),rgba(17,19,24,.78)),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 1px,transparent 1px 18px);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.intro h1{
+  margin:0;
+  font-size:clamp(38px,7vw,86px);
+  line-height:.94;
+  letter-spacing:0;
+}
+.intro p{
+  width:min(620px,100%);
+  margin:14px 0 0;
+  color:rgba(255,255,255,.78);
+  font-size:18px;
+}
+.mode-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+.mode-card{
+  position:relative;
+  min-height:154px;
+  padding:16px;
+  border-radius:var(--radius);
+  color:#fff;
+  text-align:left;
+  overflow:hidden;
+  isolation:isolate;
+  box-shadow:0 14px 32px rgba(17,19,24,.16);
+  border:2px solid transparent;
+}
+.mode-card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--mode-bg);
+}
+.mode-card:after{
+  content:"";
+  position:absolute;
+  inset:auto -20px -48px auto;
+  width:120px;
+  height:120px;
+  transform:rotate(18deg);
+  border:16px solid rgba(255,255,255,.24);
+  border-radius:8px;
+}
+.mode-card.active{
+  border-color:#fff;
+  outline:3px solid rgba(17,19,24,.18);
+  transform:translateY(-2px);
+}
+.mode-card h2{margin:0;font-size:22px}
+.mode-card p{margin:8px 0 0;color:rgba(255,255,255,.84);line-height:1.32}
+.mode-icon{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  margin-bottom:12px;
+  background:rgba(255,255,255,.2);
+  font-weight:950;
+}
+.setup-panel,.scoreboard,.arena,.end-card{
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+.setup-panel{padding:18px;position:sticky;top:14px}
+.field{margin-bottom:18px}
+.field label{
+  display:block;
+  margin-bottom:8px;
+  color:#343844;
+  font-weight:850;
+}
+.segmented{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.segmented.three{grid-template-columns:repeat(3,1fr)}
+.segmented.five{grid-template-columns:repeat(5,1fr)}
+.choice{
+  min-height:42px;
+  border-radius:8px;
+  color:#343844;
+  background:#eef2f6;
+  border:1px solid var(--line);
+  font-weight:850;
+}
+.choice.active{
+  color:#fff;
+  background:#111318;
+  border-color:#111318;
+}
+.select{
+  width:100%;
+  min-height:44px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  padding:0 12px;
+  background:#fff;
+  color:#222631;
+  font-weight:800;
+}
+.primary{
+  width:100%;
+  min-height:54px;
+  border-radius:8px;
+  color:#111318;
+  background:linear-gradient(135deg,#ffd166,#06d6a0);
+  font-size:18px;
+  font-weight:950;
+  box-shadow:0 12px 28px rgba(6,214,160,.26);
+}
+.game-grid{
+  display:grid;
+  grid-template-columns:278px minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+.scoreboard{padding:14px}
+.scoreboard h2,.arena h2{margin:0 0 12px;font-size:18px}
+.player-list{
+  display:grid;
+  gap:8px;
+}
+.player-row{
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  min-height:52px;
+  padding:8px;
+  border-radius:8px;
+  background:#f6f8fb;
+  border:1px solid var(--line);
+}
+.player-row.active{
+  background:#111318;
+  color:#fff;
+}
+.avatar{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:var(--avatar);
+  color:#fff;
+  font-weight:950;
+}
+.player-meta{min-width:0}
+.player-name{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-extra{color:var(--muted);font-size:12px;font-weight:800}
+.player-row.active .player-extra{color:rgba(255,255,255,.72)}
+.score-num{font-size:24px;font-weight:950}
+.arena{
+  position:relative;
+  min-height:642px;
+  padding:18px;
+  overflow:hidden;
+}
+.arena:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--arena-bg);
+  opacity:.96;
+  z-index:-2;
+}
+.arena:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--arena-pattern);
+  background-size:var(--arena-pattern-size,auto);
+  opacity:.28;
+  z-index:-1;
+  pointer-events:none;
+}
+.arena-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  color:#fff;
+}
+.mode-title{display:flex;align-items:center;gap:10px}
+.mode-badge{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:rgba(255,255,255,.18);
+  font-weight:950;
+}
+.mode-title h2{margin:0;color:#fff;font-size:24px}
+.round-text{
+  text-align:right;
+  color:rgba(255,255,255,.84);
+  font-weight:850;
+}
+.status-strip{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  align-items:center;
+  margin:18px 0;
+  color:#fff;
+}
+.timer{
+  height:12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.22);
+  overflow:hidden;
+}
+.timer span{
+  display:block;
+  height:100%;
+  width:100%;
+  transform-origin:left center;
+  background:linear-gradient(90deg,#06d6a0,#ffd166,#ef476f);
+  transition:width .18s linear;
+}
+.turn-chip{
+  min-width:138px;
+  text-align:center;
+  padding:9px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  font-weight:950;
+}
+.question-stage{
+  display:grid;
+  place-items:center;
+  min-height:250px;
+  border-radius:8px;
+  background:rgba(255,255,255,.17);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;
+  text-align:center;
+  padding:20px;
+}
+.expression{
+  font-size:clamp(40px,8vw,86px);
+  line-height:1.05;
+  font-weight:950;
+  letter-spacing:0;
+  overflow-wrap:anywhere;
+}
+.subline{
+  margin-top:10px;
+  color:rgba(255,255,255,.74);
+  font-weight:850;
+}
+.option-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:16px;
+}
+.answer-btn{
+  min-height:74px;
+  border-radius:8px;
+  color:#151922;
+  background:#fff;
+  border:2px solid rgba(255,255,255,.58);
+  font-size:30px;
+  font-weight:950;
+  box-shadow:0 12px 24px rgba(0,0,0,.12);
+}
+.answer-btn:hover,.answer-btn:focus-visible{
+  transform:translateY(-2px);
+  outline:0;
+  background:#fff7d6;
+}
+.feedback{
+  min-height:60px;
+  margin-top:14px;
+  color:#fff;
+  font-size:20px;
+  font-weight:900;
+  text-align:center;
+}
+.duel-picker{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
+.duel-picker button{
+  min-height:56px;
+  border-radius:8px;
+  color:#fff;
+  font-weight:950;
+}
+.duel-picker button:first-child{background:#1677ff}
+.duel-picker button:last-child{background:#ef476f}
+.event-card{
+  display:inline-flex;
+  align-items:center;
+  min-height:38px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  font-weight:950;
+}
+.end-card{
+  width:min(720px,100%);
+  margin:28px auto 0;
+  padding:24px;
+  text-align:center;
+}
+.podium{
+  display:grid;
+  gap:10px;
+  margin:18px 0;
+}
+.podium-row{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  min-height:58px;
+  padding:10px;
+  border-radius:8px;
+  background:#f5f7fb;
+  border:1px solid var(--line);
+}
+.podium-row:first-child{
+  background:#111318;
+  color:#fff;
+}
+.ghost{
+  width:auto;
+  min-height:44px;
+  padding:0 16px;
+  border-radius:8px;
+  background:#111318;
+  color:#fff;
+  font-weight:900;
+}
+body.mode-classic{
+  --arena-bg:linear-gradient(135deg,#17324d,#1f7a8c 54%,#ffd166);
+  --arena-pattern:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 1px,transparent 1px 34px);
+}
+body.mode-speed{
+  --arena-bg:linear-gradient(135deg,#2b1219,#ef476f 48%,#ffd166);
+  --arena-pattern:repeating-linear-gradient(-35deg,rgba(255,255,255,.38) 0 2px,transparent 2px 18px);
+}
+body.mode-survival{
+  --arena-bg:linear-gradient(135deg,#14251c,#2d6a4f 48%,#f4a261);
+  --arena-pattern:linear-gradient(90deg,rgba(255,255,255,.32) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.32) 1px,transparent 1px);
+  --arena-pattern-size:28px 28px;
+}
+body.mode-duel{
+  --arena-bg:linear-gradient(90deg,#1677ff 0 49%,#111318 49% 51%,#ef476f 51% 100%);
+  --arena-pattern:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 22px);
+}
+body.mode-operations{
+  --arena-bg:linear-gradient(135deg,#073b4c,#118ab2 45%,#f15bb5);
+  --arena-pattern:radial-gradient(circle at 20% 20%,rgba(255,255,255,.44) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.32) 0 1px,transparent 2px);
+}
+body.mode-party{
+  --arena-bg:linear-gradient(135deg,#3a0ca3,#ffbe0b 38%,#fb5607 68%,#06d6a0);
+  --arena-pattern:repeating-conic-gradient(from 0deg,rgba(255,255,255,.34) 0 10deg,transparent 10deg 30deg);
+}
+body.mode-flash{
+  --arena-bg:linear-gradient(135deg,#240046,#7b2cbf 48%,#e0aaff);
+  --arena-pattern:repeating-linear-gradient(45deg,rgba(255,255,255,.32) 0 1px,transparent 1px 20px);
+}
+.player-name-input{
+  width:100%;
+  min-height:40px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  padding:0 12px;
+  background:#fff;
+  color:#222631;
+  font-weight:700;
+  transition:border-color .2s ease;
+}
+.player-name-input:focus{
+  border-color:var(--accent-2);
+  outline:none;
+}
+.arena-controls{
+  display:flex;
+  gap:8px;
+  margin-top:6px;
+}
+.control-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:800;
+  font-size:14px;
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.15);
+  transition:all .2s ease;
+}
+.control-btn:hover{
+  background:rgba(255,255,255,.32);
+  transform:translateY(-1px);
+}
+.control-btn.danger-btn{
+  background:rgba(239,71,111,.2);
+  border-color:rgba(239,71,111,.4);
+  color:#ff85a2;
+}
+.control-btn.danger-btn:hover{
+  background:rgba(239,71,111,.4);
+  color:#fff;
+}
+.pause-overlay,.ready-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(17,19,24,.9);
+  backdrop-filter:blur(10px);
+  display:grid;
+  place-items:center;
+  z-index:10;
+  animation:fadeIn .24s ease both;
+}
+.pause-content,.ready-content{
+  text-align:center;
+  color:#fff;
+  padding:28px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  max-width:360px;
+  width:calc(100% - 32px);
+}
+.pause-content h2,.ready-content h2{
+  margin:0 0 10px;
+  font-size:30px;
+  font-weight:900;
+}
+.pause-content p,.ready-content p{
+  margin:0 0 20px;
+  color:rgba(255,255,255,.76);
+  font-size:15px;
+  line-height:1.4;
+}
+.pause-content button,.ready-content button{
+  width:100%;
+  margin-bottom:8px;
+}
+.pause-content button:last-child,.ready-content button:last-child{
+  margin-bottom:0;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:900px){
+  .setup-grid,.game-grid{grid-template-columns:1fr}
+  .setup-panel{position:static}
+  .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arena{min-height:auto}
+}
+@media (max-width:620px){
+  .app{width:min(100% - 18px,1180px);padding-top:10px}
+  .topbar{align-items:flex-start;flex-direction:column}
+  .mode-grid{grid-template-columns:1fr}
+  .segmented,.segmented.three,.segmented.five{grid-template-columns:repeat(2,1fr)}
+  .option-grid,.duel-picker{grid-template-columns:1fr}
+  .arena-head,.status-strip{grid-template-columns:1fr;display:grid;text-align:left}
+  .round-text{text-align:left}
+  .expression{font-size:42px}
+}
+</style>
+</head>
+<body class="mode-classic">
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">M+</span><span>Math Party</span></div>
+    <div class="pill" id="topStatus">Colección de retos</div>
+  </header>
+
+  <main>
+    <section id="setup" class="screen">
+      <div class="setup-grid">
+        <div>
+          <div class="intro">
+            <h1>Math Party</h1>
+            <p>Cálculo mental con ritmo, puntos y rondas para jugar solo o en grupo.</p>
+          </div>
+          <div class="mode-grid" id="modeGrid"></div>
+        </div>
+
+        <aside class="setup-panel">
+          <div class="field">
+            <label>Jugadores</label>
+            <div class="segmented" id="playerChoices"></div>
+          </div>
+          <div class="field" id="namesField">
+            <label>Nombres de Jugadores</label>
+            <div id="playerNamesContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+          <div class="field">
+            <label>Nivel</label>
+            <div class="segmented three" id="levelChoices"></div>
+          </div>
+          <div class="field" id="operationField">
+            <label>Operaciones</label>
+            <select class="select" id="operationSet">
+              <option value="mix">Mezcla completa</option>
+              <option value="add">Solo suma</option>
+              <option value="subtract">Solo resta</option>
+              <option value="multiply">Solo multiplicación</option>
+              <option value="divide">Solo división exacta</option>
+            </select>
+          </div>
+          <button class="primary" id="startBtn">Empezar partida</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="game-grid">
+        <aside class="scoreboard">
+          <h2>Marcador</h2>
+          <div class="player-list" id="scoreboard"></div>
+        </aside>
+
+        <section class="arena">
+          <div class="arena-head">
+            <div class="mode-title">
+              <div class="mode-badge" id="gameIcon">C</div>
+              <div>
+                <h2 id="gameModeName">Clásico</h2>
+                <div class="event-card hidden" id="eventCard"></div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+              <div class="round-text" id="roundText"></div>
+              <div class="arena-controls">
+                <button class="control-btn" id="pauseBtn">⏸️ Pausa</button>
+                <button class="control-btn danger-btn" id="exitBtn">🚪 Salir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-strip">
+            <div class="timer"><span id="timerBar"></span></div>
+            <div class="turn-chip" id="turnChip"></div>
+          </div>
+
+          <div class="question-stage">
+            <div>
+              <div class="expression" id="expression"></div>
+              <div class="subline" id="subline"></div>
+            </div>
+          </div>
+
+          <div class="option-grid" id="options"></div>
+          <div class="duel-picker hidden" id="duelPicker"></div>
+          <div class="feedback" id="feedback"></div>
+
+          <div id="readyOverlay" class="ready-overlay hidden">
+            <div class="ready-content">
+              <h2 id="readyTitle">¿Listos para jugar?</h2>
+              <p id="readyDescription">Modo: Clásico</p>
+              <button class="primary" id="readyStartBtn">¡Comenzar!</button>
+            </div>
+          </div>
+
+          <div id="pauseOverlay" class="pause-overlay hidden">
+            <div class="pause-content">
+              <h2>Partida Pausada</h2>
+              <p>¡Tómate un respiro!</p>
+              <button class="primary" id="resumeBtn">Reanudar</button>
+              <button class="control-btn danger-btn" style="width:100%; min-height:50px; font-size:16px; justify-content:center;" id="exitBtnPause">Salir al menú</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="end" class="screen hidden"></section>
+  </main>
+</div>
+
+<script>
+const modes={
+  classic:{id:"classic",name:"Clásico",icon:"C",tag:"Memoria",className:"mode-classic",rounds:3,questions:4,kind:"memory",players:[1,2,3,4],bg:"linear-gradient(135deg,#17324d,#1f7a8c 54%,#ffd166)"},
+  speed:{id:"speed",name:"Rápido",icon:"R",tag:"Crono",className:"mode-speed",rounds:4,questions:3,kind:"timed",players:[1,2,3,4],bg:"linear-gradient(135deg,#2b1219,#ef476f 48%,#ffd166)"},
+  survival:{id:"survival",name:"Supervivencia",icon:"S",tag:"Vidas",className:"mode-survival",rounds:5,questions:3,kind:"survival",players:[1,2,3,4],bg:"linear-gradient(135deg,#14251c,#2d6a4f 48%,#f4a261)"},
+  duel:{id:"duel",name:"Duelo",icon:"D",tag:"Versus",className:"mode-duel",rounds:6,questions:1,kind:"duel",players:[2],bg:"linear-gradient(90deg,#1677ff 0 49%,#111318 49% 51%,#ef476f 51% 100%)"},
+  operations:{id:"operations",name:"Operaciones",icon:"O",tag:"Taller",className:"mode-operations",rounds:4,questions:3,kind:"operations",players:[1,2,3,4],bg:"linear-gradient(135deg,#073b4c,#118ab2 45%,#f15bb5)"},
+  party:{id:"party",name:"Fiesta",icon:"F",tag:"Eventos",className:"mode-party",rounds:4,questions:4,kind:"party",players:[1,2,3,4],bg:"linear-gradient(135deg,#3a0ca3,#ffbe0b 38%,#fb5607 68%,#06d6a0)"},
+  flash:{id:"flash",name:"Ráfaga",icon:"⚡",tag:"Ráfaga",className:"mode-flash",rounds:3,questions:4,kind:"flash",players:[1,2,3,4],bg:"linear-gradient(135deg,#240046,#7b2cbf 54%,#e0aaff)"}
+};
+const modeCards=[
+  ["classic","Memoria exacta."],
+  ["speed","Tiempo al límite."],
+  ["survival","Tres vidas."],
+  ["duel","Frente a frente."],
+  ["operations","Suma, resta y más."],
+  ["party","Puntos sorpresa."],
+  ["flash","Ráfaga de números."]
+];
+const levelData={
+  easy:{name:"Fácil",steps:2,min:2,max:12,reveal:4600,time:11000},
+  medium:{name:"Medio",steps:3,min:4,max:18,reveal:3300,time:8500},
+  hard:{name:"Difícil",steps:4,min:6,max:24,reveal:2200,time:6500}
+};
+const avatars=["#ef476f","#118ab2","#06d6a0","#8338ec"];
+const events=[
+  {name:"Doble punto",score:2,miss:0,time:1},
+  {name:"Riesgo",score:2,miss:-1,time:1},
+  {name:"Relámpago",score:1,miss:0,time:.65},
+  {name:"Seguro",score:1,miss:0,time:1.2},
+  {name:"Precisión",score:3,miss:-1,time:.8}
+];
+
+let selectedMode="classic";
+let selectedPlayers=2;
+let selectedLevel="medium";
+let scores=[];
+let lives=[];
+let currentPlayer=0;
+let round=1;
+let questionInRound=1;
+let currentAnswer=0;
+let currentEvent=null;
+let answered=false;
+let countdownId=null;
+let nextId=null;
+let duelChoice=null;
+
+// Pause & Exit Variables
+let isPaused=false;
+let timerTotalTime=0;
+let timerRemainingTime=0;
+let timerCallback=null;
+let timerIsPaused=false;
+let timerStartTime=0;
+
+// Flash presentation variables
+let currentFlashSteps=[];
+let flashStepIndex=0;
+let flashInBlackPeriod=false;
+let flashTimeRemaining=0;
+let flashStartTime=0;
+let flashTimeoutId=null;
+
+// Custom Player Names
+let playerNames=["Jugador 1","Jugador 2","Jugador 3","Jugador 4"];
+
+const $=id=>document.getElementById(id);
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+
+function init(){
+  renderModeCards();
+  renderChoices();
+  selectMode("classic");
+  $("startBtn").addEventListener("click",startGame);
+  $("operationSet").addEventListener("change",()=>{});
+  
+  // Pause/Exit/Ready Button listeners
+  $("pauseBtn").addEventListener("click",togglePause);
+  $("resumeBtn").addEventListener("click",togglePause);
+  $("exitBtn").addEventListener("click",exitGame);
+  $("exitBtnPause").addEventListener("click",exitGame);
+  $("readyStartBtn").addEventListener("click",startActualPlay);
+}
+
+function renderModeCards(){
+  $("modeGrid").innerHTML=modeCards.map(([id,copy])=>{
+    const mode=modes[id];
+    return `<button class="mode-card" data-mode="${id}" style="--mode-bg:${mode.bg}">
+      <span class="mode-icon">${mode.icon}</span>
+      <h2>${mode.name}</h2>
+      <p>${copy}</p>
+    </button>`;
+  }).join("");
+  document.querySelectorAll(".mode-card").forEach(card=>{
+    card.addEventListener("click",()=>selectMode(card.dataset.mode));
+  });
+}
+
+function renderChoices(){
+  $("playerChoices").innerHTML=[1,2,3,4].map(n=>`<button class="choice" data-players="${n}">${n}</button>`).join("");
+  $("levelChoices").innerHTML=Object.entries(levelData).map(([key,level])=>`<button class="choice" data-level="${key}">${level.name}</button>`).join("");
+  document.querySelectorAll("[data-players]").forEach(btn=>btn.addEventListener("click",()=>setPlayers(Number(btn.dataset.players))));
+  document.querySelectorAll("[data-level]").forEach(btn=>btn.addEventListener("click",()=>setLevel(btn.dataset.level)));
+  setPlayers(selectedPlayers);
+  setLevel(selectedLevel);
+}
+
+function selectMode(id){
+  selectedMode=id;
+  const mode=modes[id];
+  document.body.className=mode.className;
+  $("topStatus").textContent=mode.name+" · "+mode.tag;
+  document.querySelectorAll(".mode-card").forEach(card=>card.classList.toggle("active",card.dataset.mode===id));
+  $("operationField").style.display=id==="operations"?"block":"none";
+  if(!mode.players.includes(selectedPlayers)) setPlayers(mode.players[0]);
+  document.querySelectorAll("[data-players]").forEach(btn=>{
+    const allowed=mode.players.includes(Number(btn.dataset.players));
+    btn.disabled=!allowed;
+    btn.style.opacity=allowed?1:.35;
+  });
+}
+
+function setPlayers(n){
+  selectedPlayers=n;
+  document.querySelectorAll("[data-players]").forEach(btn=>btn.classList.toggle("active",Number(btn.dataset.players)===n));
+  updatePlayerNameInputs();
+}
+
+function updatePlayerNameInputs(){
+  const container=$("playerNamesContainer");
+  container.innerHTML="";
+  for(let i=0;i<selectedPlayers;i++){
+    const input=document.createElement("input");
+    input.type="text";
+    input.className="player-name-input";
+    input.placeholder=`Nombre Jugador ${i+1}`;
+    input.value=playerNames[i]||`Jugador ${i+1}`;
+    input.dataset.index=i;
+    input.addEventListener("input",e=>{
+      playerNames[Number(e.target.dataset.index)]=e.target.value.trim()||`Jugador ${Number(e.target.dataset.index)+1}`;
+    });
+    container.appendChild(input);
+  }
+}
+
+function setLevel(level){
+  selectedLevel=level;
+  document.querySelectorAll("[data-level]").forEach(btn=>btn.classList.toggle("active",btn.dataset.level===level));
+}
+
+function startGame(){
+  const mode=modes[selectedMode];
+  scores=Array(selectedPlayers).fill(0);
+  lives=Array(selectedPlayers).fill(3);
+  currentPlayer=0;
+  round=1;
+  questionInRound=1;
+  answered=false;
+  isPaused=false;
+  $("setup").classList.add("hidden");
+  $("end").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  $("gameModeName").textContent=mode.name;
+  $("gameIcon").textContent=mode.icon;
+  renderScoreboard();
+  showReadyOverlay();
+}
+
+function showReadyOverlay(){
+  clearTimers();
+  const mode=modes[selectedMode];
+  $("readyTitle").textContent="¿Listos para jugar?";
+  $("readyDescription").textContent=`Modo: ${mode.name} - ${mode.tag}\n\nPresiona el botón cuando todos estén preparados.`;
+  $("readyOverlay").classList.remove("hidden");
+}
+
+function startActualPlay(){
+  $("readyOverlay").classList.add("hidden");
+  nextQuestion();
+}
+
+function togglePause() {
+  if (answered && !isPaused) return;
+  const mode = modes[selectedMode];
+  isPaused = !isPaused;
+  if (isPaused) {
+    $("pauseOverlay").classList.remove("hidden");
+    if (mode.kind === "flash" && $("options").innerHTML === "") {
+      pauseFlash();
+    } else {
+      pauseTimer();
+    }
+  } else {
+    $("pauseOverlay").classList.add("hidden");
+    if (mode.kind === "flash" && $("options").innerHTML === "") {
+      resumeFlash();
+    } else {
+      resumeTimer();
+    }
+  }
+}
+
+function exitGame() {
+  isPaused = false;
+  clearTimers();
+  $("pauseOverlay").classList.add("hidden");
+  $("readyOverlay").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+}
+
+function showFlashQuestion(steps, mode) {
+  flashSteps = steps;
+  flashStepIndex = 0;
+  flashInBlackPeriod = false;
+  $("options").innerHTML = "";
+  $("feedback").textContent = "";
+  runFlashStep(800);
+}
+
+function runFlashStep(duration) {
+  flashStartTime = Date.now();
+  flashTimeRemaining = duration;
+  if (!flashInBlackPeriod) {
+    $("expression").textContent = flashSteps[flashStepIndex];
+    $("subline").textContent = "Calcula...";
+  } else {
+    $("expression").textContent = "";
+    $("subline").textContent = "Calcula...";
+  }
+  flashTimeoutId = setTimeout(() => {
+    flashTimeoutId = null;
+    if (!flashInBlackPeriod) {
+      flashInBlackPeriod = true;
+      runFlashStep(200);
+    } else {
+      flashStepIndex++;
+      flashInBlackPeriod = false;
+      if (flashStepIndex < flashSteps.length) {
+        runFlashStep(800);
+      } else {
+        $("expression").textContent = "¿Resultado?";
+        $("subline").textContent = "Elige una opción";
+        renderOptions();
+        startTimer(questionTime(modes[selectedMode]), onTimeout);
+      }
+    }
+  }, duration);
+}
+
+function pauseFlash() {
+  if (!flashTimeoutId) return;
+  clearTimeout(flashTimeoutId);
+  flashTimeoutId = null;
+  const elapsed = Date.now() - flashStartTime;
+  flashTimeRemaining = Math.max(0, flashTimeRemaining - elapsed);
+}
+
+function resumeFlash() {
+  runFlashStep(flashTimeRemaining);
+}
+
+function generateFlashQuestion() {
+  const level = levelData[selectedLevel];
+  const allowedOps = ["+", "-"];
+  let val = rand(level.min, level.max);
+  let displaySteps = [];
+  let currentVal = val;
+  const totalSteps = level.steps;
+  for(let i=0; i<totalSteps; i++){
+    let op = allowedOps[rand(0, allowedOps.length-1)];
+    let n = rand(2, selectedLevel==="hard"?12:9);
+    displaySteps.push(currentVal + " " + op);
+    if (op === "+") val += n;
+    else if (op === "-") val -= n;
+    currentVal = n;
+  }
+  displaySteps.push(currentVal);
+  return {
+    flashSteps: displaySteps,
+    answer: val
+  };
+}
+
+function activePlayers(){
+  return lives.map((life,index)=>life>0?index:null).filter(index=>index!==null);
+}
+
+function nextQuestion(){
+  clearTimers();
+  const mode=modes[selectedMode];
+  if(shouldFinish()) return finish();
+  answered=false;
+  duelChoice=null;
+  currentEvent=mode.kind==="party"?events[rand(0,events.length-1)]:null;
+  $("feedback").textContent="";
+  $("options").innerHTML="";
+  $("duelPicker").classList.add("hidden");
+  $("duelPicker").innerHTML="";
+  renderScoreboard();
+  renderRoundInfo();
+  showEvent();
+
+  if (mode.kind === "flash") {
+    const q=generateFlashQuestion();
+    currentAnswer=q.answer;
+    currentFlashSteps=q.flashSteps;
+    showFlashQuestion(currentFlashSteps, mode);
+  } else {
+    const q=generateQuestion();
+    currentAnswer=q.answer;
+    if(mode.kind==="memory" || mode.kind==="party"){
+      showMemoryQuestion(q.expression,mode);
+    }else{
+      $("expression").textContent=q.expression;
+      $("subline").textContent=mode.kind==="duel"?"Respuesta compartida":"Elige el resultado";
+      renderOptions();
+      startTimer(questionTime(mode),onTimeout);
+    }
+  }
+}
+
+function showMemoryQuestion(expression,mode){
+  $("expression").textContent=expression;
+  $("subline").textContent="Memoriza";
+  const revealTime=levelData[selectedLevel].reveal*(currentEvent?.time||1);
+  startTimer(revealTime,()=>{
+    $("expression").textContent="¿Resultado?";
+    $("subline").textContent="Elige una opción";
+    renderOptions();
+    startTimer(questionTime(mode),onTimeout);
+  });
+}
+
+function questionTime(mode){
+  if(mode.kind==="operations") return levelData[selectedLevel].time+1800;
+  if(mode.kind==="duel") return levelData[selectedLevel].time+2600;
+  return levelData[selectedLevel].time*(currentEvent?.time||1);
+}
+
+function renderOptions(){
+  const opts=makeOptions(currentAnswer);
+  $("options").innerHTML=opts.map(value=>`<button class="answer-btn" data-answer="${value}">${value}</button>`).join("");
+  document.querySelectorAll("[data-answer]").forEach(btn=>{
+    btn.addEventListener("click",()=>handleAnswer(Number(btn.dataset.answer)));
+  });
+}
+
+function handleAnswer(value){
+  if(answered) return;
+  const mode=modes[selectedMode];
+  answered=true;
+  clearTimers();
+  const ok=value===currentAnswer;
+  if(mode.kind==="duel"){
+    duelChoice={ok,value};
+    $("options").innerHTML="";
+    $("feedback").textContent=ok?"Respuesta correcta. Reclama el punto.":"Respuesta incorrecta. Elige quién arriesgó.";
+    $("duelPicker").classList.remove("hidden");
+    $("duelPicker").innerHTML=`<button data-duel="0">${playerNames[0]}</button><button data-duel="1">${playerNames[1]}</button>`;
+    document.querySelectorAll("[data-duel]").forEach(btn=>btn.addEventListener("click",()=>resolveDuel(Number(btn.dataset.duel))));
+    return;
+  }
+  applyResult(currentPlayer,ok);
+  showResult(ok);
+  scheduleNext();
+}
+
+function resolveDuel(player){
+  if(!duelChoice) return;
+  applyResult(player,duelChoice.ok);
+  showResult(duelChoice.ok,player);
+  $("duelPicker").classList.add("hidden");
+  scheduleNext();
+}
+
+function applyResult(player,ok){
+  const mode=modes[selectedMode];
+  let gain=currentEvent?.score||1;
+  if(ok){
+    scores[player]+=gain;
+  }else{
+    if(mode.kind==="survival") lives[player]=Math.max(0,lives[player]-1);
+    if(mode.kind==="party" && currentEvent?.miss) scores[player]=Math.max(0,scores[player]+currentEvent.miss);
+  }
+}
+
+function showResult(ok,player=currentPlayer){
+  const name=playerNames[player]||("Jugador "+(player+1));
+  const points=currentEvent?.score||1;
+  $("feedback").textContent=ok?`${name} acierta · +${points}`:`${name} falla · respuesta: ${currentAnswer}`;
+  renderScoreboard();
+}
+
+function onTimeout(){
+  if(answered) return;
+  answered=true;
+  const mode=modes[selectedMode];
+  if(mode.kind==="duel"){
+    $("options").innerHTML="";
+    $("feedback").textContent="Tiempo agotado · respuesta: "+currentAnswer;
+  }else{
+    if(mode.kind==="survival") lives[currentPlayer]=Math.max(0,lives[currentPlayer]-1);
+    $("feedback").textContent="Tiempo agotado · respuesta: "+currentAnswer;
+  }
+  renderScoreboard();
+  scheduleNext();
+}
+
+function scheduleNext(){
+  $("options").innerHTML="";
+  nextId=setTimeout(()=>{
+    advanceTurn();
+    nextQuestion();
+  },1350);
+}
+
+function advanceTurn(){
+  const mode=modes[selectedMode];
+  if(mode.kind!=="duel"){
+    do{
+      currentPlayer=(currentPlayer+1)%selectedPlayers;
+    }while(mode.kind==="survival" && activePlayers().length>0 && lives[currentPlayer]===0);
+  }
+  questionInRound++;
+  if(questionInRound>mode.questions){
+    questionInRound=1;
+    round++;
+  }
+}
+
+function shouldFinish(){
+  const mode=modes[selectedMode];
+  if(mode.kind==="survival" && activePlayers().length<=1 && round>1) return true;
+  return round>mode.rounds;
+}
+
+function finish(){
+  clearTimers();
+  $("game").classList.add("hidden");
+  $("end").classList.remove("hidden");
+  const ranking=scores.map((score,index)=>({score,index,life:lives[index]})).sort((a,b)=>b.score-a.score || b.life-a.life);
+  const winner=ranking[0];
+  const winnerName=playerNames[winner.index]||("Jugador "+(winner.index+1));
+  $("end").innerHTML=`<div class="end-card">
+    <h1>Partida terminada</h1>
+    <h2>Gana ${winnerName}</h2>
+    <div class="podium">${ranking.map((row,pos)=>`
+      <div class="podium-row">
+        <span class="avatar" style="--avatar:${avatars[row.index]}">${pos+1}</span>
+        <strong>${playerNames[row.index]||("Jugador "+(row.index+1))}</strong>
+        <strong>${row.score} pts</strong>
+      </div>`).join("")}</div>
+    <button class="ghost" id="againBtn">Jugar de nuevo</button>
+  </div>`;
+  $("againBtn").addEventListener("click",()=>{
+    $("end").classList.add("hidden");
+    $("setup").classList.remove("hidden");
+  });
+}
+
+function renderScoreboard(){
+  $("scoreboard").innerHTML=scores.map((score,index)=>{
+    const active=index===currentPlayer && modes[selectedMode].kind!=="duel";
+    const lifeText=modes[selectedMode].kind==="survival"?`Vidas: ${lives[index]}`:`Puntos`;
+    const name=playerNames[index]||("Jugador "+(index+1));
+    return `<div class="player-row ${active?"active":""}">
+      <span class="avatar" style="--avatar:${avatars[index]}">${index+1}</span>
+      <div class="player-meta">
+        <div class="player-name">${name}</div>
+        <div class="player-extra">${lifeText}</div>
+      </div>
+      <div class="score-num">${score}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderRoundInfo(){
+  const mode=modes[selectedMode];
+  $("roundText").textContent=`Ronda ${Math.min(round,mode.rounds)}/${mode.rounds} · Reto ${questionInRound}/${mode.questions}`;
+  const name=playerNames[currentPlayer]||("Jugador "+(currentPlayer+1));
+  $("turnChip").textContent=mode.kind==="duel"?"Duelo abierto":name;
+}
+
+function showEvent(){
+  const card=$("eventCard");
+  if(currentEvent){
+    card.textContent=currentEvent.name;
+    card.classList.remove("hidden");
+  }else{
+    card.classList.add("hidden");
+  }
+}
+
+function generateQuestion(){
+  const level=levelData[selectedLevel];
+  const allowedOps=operationPool();
+  let value=rand(level.min,level.max);
+  const start=value;
+  const steps=[];
+  const totalSteps=selectedMode==="operations"?level.steps+1:level.steps;
+  for(let i=0;i<totalSteps;i++){
+    let op=allowedOps[rand(0,allowedOps.length-1)];
+    let n=rand(2,selectedLevel==="hard"?12:9);
+    if(op==="/"){
+      n=rand(2,9);
+      value=value*n;
+      steps.push("*"+n);
+      continue;
+    }
+    if(op==="+") value+=n;
+    if(op==="-") value-=n;
+    if(op==="*") value*=n;
+    steps.push(op+n);
+  }
+  if(allowedOps.includes("/") && $("operationSet").value==="divide"){
+    const divisor=rand(2,9);
+    const answer=value;
+    return {expression:(value*divisor)+" / "+divisor,answer};
+  }
+  return {expression:start+" "+steps.join(" "),answer:value};
+}
+
+function operationPool(){
+  if(selectedMode!=="operations") return ["+","-","*"];
+  const set=$("operationSet").value;
+  if(set==="add") return ["+"];
+  if(set==="subtract") return ["-"];
+  if(set==="multiply") return ["*"];
+  if(set==="divide") return ["/"];
+  return ["+","-","*"];
+}
+
+function makeOptions(answer){
+  const values=new Set([answer]);
+  const spread=selectedLevel==="hard"?18:12;
+  while(values.size<4){
+    const delta=rand(-spread,spread);
+    if(delta!==0) values.add(answer+delta);
+  }
+  return [...values].sort(()=>Math.random()-.5);
+}
+
+function startTimer(ms, done) {
+  clearTimers(false);
+  timerTotalTime = ms;
+  timerRemainingTime = ms;
+  timerCallback = done;
+  timerIsPaused = false;
+  runTimer();
+}
+
+function runTimer() {
+  const bar = $("timerBar");
+  timerStartTime = Date.now();
+  countdownId = setInterval(() => {
+    if (timerIsPaused) return;
+    const elapsed = Date.now() - timerStartTime;
+    const left = Math.max(0, timerRemainingTime - elapsed);
+    bar.style.width = ((left / timerTotalTime) * 100) + "%";
+    if (left <= 0) {
+      clearInterval(countdownId);
+      countdownId = null;
+      timerCallback();
+    }
+  }, 80);
+}
+
+function pauseTimer() {
+  if (!countdownId || timerIsPaused) return;
+  timerIsPaused = true;
+  clearInterval(countdownId);
+  countdownId = null;
+  const elapsed = Date.now() - timerStartTime;
+  timerRemainingTime = Math.max(0, timerRemainingTime - elapsed);
+}
+
+function resumeTimer() {
+  if (!timerIsPaused) return;
+  timerIsPaused = false;
+  runTimer();
+}
+
+function clearTimers(clearNext=true){
+  if(countdownId) clearInterval(countdownId);
+  countdownId=null;
+  if(clearNext && nextId) clearTimeout(nextId);
+  if(clearNext) nextId=null;
+  if(clearNext && flashTimeoutId) clearTimeout(flashTimeoutId);
+  if(clearNext) flashTimeoutId=null;
+  $("timerBar").style.width="100%";
+}
+
+init();
+</script>
+</body>
+</html>
